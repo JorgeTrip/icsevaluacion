@@ -28,6 +28,7 @@ export function crearProgresoInicial(): ProgresoEstudiante {
   return {
     historialFallos: [],
     historialPractica: [],
+    idsPreguntasVistas: [],
     estadisticas: {
       totalRespondidas: 0,
       totalCorrectas: 0,
@@ -113,9 +114,16 @@ export function actualizarProgresoConRespuesta(
     nuevoHistorialFallos = registrarEnLista(nuevoHistorialFallos, pregunta.id, fechaRespuesta);
   }
 
+  // 4. Registrar pregunta como vista en el ciclo actual (sin duplicados)
+  const vistasActuales = progresoActual.idsPreguntasVistas || [];
+  const nuevasPreguntasVistas = vistasActuales.includes(pregunta.id)
+    ? vistasActuales
+    : [...vistasActuales, pregunta.id];
+
   return {
     historialFallos: nuevoHistorialFallos,
     historialPractica: nuevoHistorialPractica,
+    idsPreguntasVistas: nuevasPreguntasVistas,
     estadisticas: nuevasEstadisticas,
     rendimientoPorUnidad: nuevoRendimientoPorUnidad,
   };

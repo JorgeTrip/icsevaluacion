@@ -35,13 +35,15 @@ export function useSesionEvaluacion() {
       config: ConfiguracionSesion,
       bancoCompleto: Pregunta[],
       idsFallos: string[] = [],
-      idsPractica: string[] = []
+      idsPractica: string[] = [],
+      idsVistas: string[] = []
     ) => {
       const preguntasFiltradas = generarTandaPreguntas(
         bancoCompleto,
         config,
         idsFallos,
-        idsPractica
+        idsPractica,
+        idsVistas
       );
       setConfiguracion(config);
       setTanda(preguntasFiltradas);

@@ -31,9 +31,11 @@ function sanearProgresoConBanco(
 
   const fallosVigentes = progreso.historialFallos.filter((f) => idsValidos.has(f.idPregunta));
   const practicaVigente = (progreso.historialPractica || []).filter((f) => idsValidos.has(f.idPregunta));
+  const vistasVigentes = (progreso.idsPreguntasVistas || []).filter((id) => idsValidos.has(id));
   const huboCambios =
     fallosVigentes.length !== progreso.historialFallos.length ||
-    practicaVigente.length !== (progreso.historialPractica || []).length;
+    practicaVigente.length !== (progreso.historialPractica || []).length ||
+    vistasVigentes.length !== (progreso.idsPreguntasVistas || []).length;
 
   if (!huboCambios) return { saneado: progreso, huboCambios: false };
 
@@ -42,6 +44,7 @@ function sanearProgresoConBanco(
       ...progreso,
       historialFallos: fallosVigentes,
       historialPractica: practicaVigente,
+      idsPreguntasVistas: vistasVigentes,
     },
     huboCambios: true,
   };
@@ -65,15 +68,22 @@ export function useProgresoLocal(idsValidos?: Set<string>) {
     return (progreso.historialPractica || []).map((f) => f.idPregunta);
   }, [progreso.historialPractica]);
 
+  const idsPreguntasVistas = useMemo(() => {
+    return progreso.idsPreguntasVistas || [];
+  }, [progreso.idsPreguntasVistas]);
+
   const registrarRespuesta = useCallback(
     (pregunta: Pregunta, resultado: ResultadoEvaluacionPregunta) => {
       setProgreso((prev) => {
-        const actualizado = actualizarProgresoConRespuesta(prev, pregunta, resultado);
+        const vistasPrevias = prev.idsPreguntasVistas || [];
+        const reiniciaVuelta = Boolean(idsValidos && idsValidos.size > 0 && vistasPrevias.length >= idsValidos.size);
+        const base = reiniciaVuelta ? { ...prev, idsPreguntasVistas: [] } : prev;
+        const actualizado = actualizarProgresoConRespuesta(base, pregunta, resultado);
         guardarProgreso(actualizado);
         return actualizado;
       });
     },
-    []
+    [idsValidos]
   );
 
   const exportarHistorial = useCallback((): string => {
@@ -100,6 +110,7 @@ export function useProgresoLocal(idsValidos?: Set<string>) {
     progreso,
     idsFallosPendientes,
     idsPracticaPendientes,
+    idsPreguntasVistas,
     registrarRespuesta,
     exportarHistorial,
     importarHistorial,

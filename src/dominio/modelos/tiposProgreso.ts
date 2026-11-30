@@ -30,6 +30,7 @@ export type RendimientoPorUnidad = Record<
 export interface ProgresoEstudiante {
   historialFallos: RegistroFallo[];
   historialPractica: RegistroFallo[];
+  idsPreguntasVistas: string[];
   estadisticas: EstadisticasGlobales;
   rendimientoPorUnidad: RendimientoPorUnidad;
 }

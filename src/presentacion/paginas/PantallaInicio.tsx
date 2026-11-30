@@ -18,6 +18,7 @@ import { Play, RotateCcw, Sparkles, Lightbulb } from 'lucide-react';
 
 interface PropsPantallaInicio {
   totalPreguntasBanco: number;
+  totalPreguntasVistas: number;
   totalFallosPendientes: number;
   totalPracticaPendiente: number;
   alIniciar: (config: ConfiguracionSesion) => void;
@@ -34,6 +35,7 @@ const catalogo = [
 
 export const PantallaInicio: React.FC<PropsPantallaInicio> = ({
   totalPreguntasBanco,
+  totalPreguntasVistas,
   totalFallosPendientes,
   totalPracticaPendiente,
   alIniciar,
@@ -72,6 +74,20 @@ export const PantallaInicio: React.FC<PropsPantallaInicio> = ({
         <p className="text-xs sm:text-sm text-[#AEAEB2] leading-relaxed">
           Practica con {totalPreguntasBanco} preguntas reales de parcial y bibliografía de cátedra con feedback inmediato.
         </p>
+        <div className="pt-2 space-y-1.5">
+          <div className="flex items-center justify-between text-[11px] text-[#AEAEB2]">
+            <span>Cobertura del ciclo actual (sin repetir)</span>
+            <span className="font-mono text-emerald-400 font-semibold">
+              {totalPreguntasVistas} / {totalPreguntasBanco}
+            </span>
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-[#3A3A3C] overflow-hidden">
+            <div
+              className="h-full bg-emerald-500 transition-all duration-300"
+              style={{ width: `${Math.min(100, Math.round((totalPreguntasVistas / Math.max(1, totalPreguntasBanco)) * 100))}%` }}
+            />
+          </div>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">

@@ -33,6 +33,7 @@ export function App() {
     progreso,
     idsFallosPendientes,
     idsPracticaPendientes,
+    idsPreguntasVistas,
     registrarRespuesta,
     exportarHistorial,
     importarHistorial,
@@ -76,10 +77,17 @@ export function App() {
         {estadoSesion === 'CONFIGURACION' && (
           <PantallaInicio
             totalPreguntasBanco={bancoPreguntas.length}
+            totalPreguntasVistas={idsPreguntasVistas.length}
             totalFallosPendientes={idsFallosPendientes.length}
             totalPracticaPendiente={idsPracticaPendientes.length}
             alIniciar={(config) =>
-              iniciarEvaluacion(config, bancoPreguntas, idsFallosPendientes, idsPracticaPendientes)
+              iniciarEvaluacion(
+                config,
+                bancoPreguntas,
+                idsFallosPendientes,
+                idsPracticaPendientes,
+                idsPreguntasVistas
+              )
             }
           />
         )}

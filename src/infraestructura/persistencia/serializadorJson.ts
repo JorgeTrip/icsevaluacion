@@ -22,6 +22,7 @@ export function exportarProgresoAJson(progreso: ProgresoEstudiante): string {
     fechaExportacion: new Date().toISOString(),
     historialFallos: progreso.historialFallos,
     historialPractica: progreso.historialPractica || [],
+    idsPreguntasVistas: progreso.idsPreguntasVistas || [],
     estadisticas: progreso.estadisticas,
     rendimientoPorUnidad: progreso.rendimientoPorUnidad,
   };
@@ -44,12 +45,13 @@ export function importarProgresoDesdeJson(jsonString: string): ResultadoImportac
       };
     }
 
-    const { historialFallos, historialPractica, estadisticas, rendimientoPorUnidad } = resultadoValidacion.data;
+    const { historialFallos, historialPractica, idsPreguntasVistas, estadisticas, rendimientoPorUnidad } = resultadoValidacion.data;
 
     // Castear de forma segura al modelo de dominio
     const progresoRestaurado: ProgresoEstudiante = {
       historialFallos,
       historialPractica,
+      idsPreguntasVistas,
       estadisticas,
       // @ts-expect-error mapeo de clave string a UnidadTematica
       rendimientoPorUnidad,

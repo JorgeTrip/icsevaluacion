@@ -47,10 +47,11 @@ export function obtenerProgresoGuardado(): ProgresoEstudiante {
       return inicial;
     }
 
-    const { historialFallos, historialPractica, estadisticas, rendimientoPorUnidad } = validacion.data;
+    const { historialFallos, historialPractica, idsPreguntasVistas, estadisticas, rendimientoPorUnidad } = validacion.data;
     return {
       historialFallos,
       historialPractica,
+      idsPreguntasVistas,
       estadisticas,
       // @ts-expect-error mapeo seguro
       rendimientoPorUnidad,
@@ -74,6 +75,7 @@ export function guardarProgreso(progreso: ProgresoEstudiante): void {
       fechaExportacion: new Date().toISOString(),
       historialFallos: progreso.historialFallos,
       historialPractica: progreso.historialPractica || [],
+      idsPreguntasVistas: progreso.idsPreguntasVistas || [],
       estadisticas: progreso.estadisticas,
       rendimientoPorUnidad: progreso.rendimientoPorUnidad,
     };

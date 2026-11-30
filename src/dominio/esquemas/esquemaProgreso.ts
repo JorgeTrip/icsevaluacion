@@ -30,6 +30,7 @@ export const EsquemaRespaldoProgreso = z.object({
   fechaExportacion: z.string(),
   historialFallos: z.array(EsquemaRegistroFallo),
   historialPractica: z.array(EsquemaRegistroFallo).default([]),
+  idsPreguntasVistas: z.array(z.string()).default([]),
   estadisticas: EsquemaEstadisticas,
   rendimientoPorUnidad: z.record(z.string(), EsquemaRendimientoUnidad),
 });

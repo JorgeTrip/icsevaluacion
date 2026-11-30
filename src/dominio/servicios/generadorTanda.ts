@@ -39,7 +39,8 @@ export function generarTandaPreguntas(
   bancoCompleto: Pregunta[],
   configuracion: ConfiguracionSesion,
   idsFallosPendientes: string[] = [],
-  idsPracticaPendientes: string[] = []
+  idsPracticaPendientes: string[] = [],
+  idsPreguntasVistas: string[] = []
 ): Pregunta[] {
   let preguntasFiltradas = [...bancoCompleto];
 
@@ -91,8 +92,16 @@ export function generarTandaPreguntas(
     );
   }
 
-  // 5. Barajado aleatorio para evitar orden predecible
-  const preguntasBarajadas = barajarPreguntas(preguntasFiltradas);
+  // 5. Barajado aleatorio priorizando preguntas aún no vistas en evaluaciones previas
+  let preguntasBarajadas: Pregunta[];
+  if (configuracion.modo === 'INMEDIATO' && idsPreguntasVistas.length > 0) {
+    const conjuntoVistas = new Set(idsPreguntasVistas);
+    const noVistas = preguntasFiltradas.filter((p) => !conjuntoVistas.has(p.id));
+    const yaVistas = preguntasFiltradas.filter((p) => conjuntoVistas.has(p.id));
+    preguntasBarajadas = [...barajarPreguntas(noVistas), ...barajarPreguntas(yaVistas)];
+  } else {
+    preguntasBarajadas = barajarPreguntas(preguntasFiltradas);
+  }
 
   // 6. Recorte según tamaño de tanda
   if (configuracion.tamanoTanda === 'INFINITA') {
