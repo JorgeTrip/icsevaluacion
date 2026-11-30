@@ -1,196 +1,21 @@
 [
-  {
-    "version": "1.3.2",
-    "fecha": "2026-11-24",
-    "titulo": "Soporte de emparejamientos N:1 en preguntas de Unir Conceptos",
-    "cambios": [
-      "fix: Se habilita la conexión de múltiples conceptos de la izquierda hacia una misma categoría destino en PreguntaUnirConceptos cuando existen más orígenes que destinos (u1-033, u2-034, u1-035, u2-036 y u5-111), mostrando aviso explícito en pantalla",
-      "test: Se agrega PreguntaUnirConceptos.test.tsx verificando conexiones N:1 sin desconectar pares previos"
-    ]
-  },
-  {
-    "version": "1.3.1",
-    "fecha": "2026-11-24",
-    "titulo": "Saneamiento automático de IDs obsoletos en fallos y práctica sin pista",
-    "cambios": [
-      "fix: Se depuran automáticamente los IDs de preguntas eliminadas por duplicación en historialFallos e historialPractica al iniciar useProgresoLocal o importar JSON, evitando que los contadores muestren preguntas inexistentes en el banco vigente",
-      "test: Se agrega prueba unitaria en useProgresoLocal.test.ts verificando la limpieza automática de IDs huérfanos"
-    ]
-  },
-  {
-    "version": "1.3.0",
-    "fecha": "2026-11-24",
-    "titulo": "Auditoría académica integral de las 200 preguntas: enunciados, claves, justificaciones y pistas",
-    "cambios": [
-      "fix: Se eliminan 7 preguntas duplicadas exactas o cortadas irrecuperables (u1-029, u1-083, u1-166, u1-172, u6-185, u1-186 y u6-187), consolidando un banco limpio de 200 preguntas",
-      "fix: Se reconstruyen enunciados y opciones dañadas (u1-007 con las 4 causas oficiales, u1-078 moviendo las 5 afirmaciones de TimeBox a opciones, u2-018 y u2-032 separando opciones concatenadas, u2-038 sin opción duplicada, u1-144 redefinida a Local Build sin filtro de clave, u6-167 completa, u6-194 sin fórmula resuelta filtrada y u1-008 sin pistas visuales)",
-      "fix: Se corrigen 10 claves verificadas contra el material oficial de cátedra (u2-018, u2-030, u3-063, u3-067, u3-074, u1-078, u5-112, u1-117, u1-129, u5-131, u1-139, u6-158, u6-179, u6-182 y u6-191)",
-      "fix: Se reescriben ~45 justificaciones desacopladas y ~60 pistas/diagramas SVG desalineados (eliminando spoilers literales en u1-044, u1-093, u1-095 y u1-100 y reasignando correctamente cynefin, cmmi, costo_calidad y piramide_cohn)",
-      "test: Se fortalecen los invariantes en bancoPreguntas.test.ts prohibiendo opciones duplicadas y opciones concatenadas"
-    ]
-  },
-  {
-    "version": "1.2.3",
-    "fecha": "2026-11-24",
-    "titulo": "Eliminación de duplicado corrupto u1-071, corrección de u3-066 (Cynefin) y limpieza de fuentes",
-    "cambios": [
-      "fix: Se elimina el duplicado mal extraído u1-071 (cuyas opciones mezclaban las 3 afirmaciones con 'Todas las afirmaciones son incorrectas' y tenía clave errónea), manteniendo la versión oficial completa en u3-066",
-      "fix: Se corrigen la justificación y la pista de u3-066 para alinearlas al marco Cynefin (diagramaId: 'cynefin')",
-      "fix: Se limpian 8 metadatos de fuente contaminados con texto residual de otras preguntas y se agrega tope de longitud en bancoPreguntas.test.ts"
-    ]
-  },
-  {
-    "version": "1.2.2",
-    "fecha": "2026-11-24",
-    "titulo": "Corrección de ítems desplazados, enunciado incompleto en ISO 25000 y justificaciones Cynefin",
-    "cambios": [
-      "fix: Se restaura u1-031 completando el enunciado ('Marque la opción correcta:'), eliminando los sufijos numéricos desplazados ('2.'..'6.') y corrigiendo su clave a 'e' (Ninguna de las anteriores) con justificación e hint alineados a Confidencialidad en ISO 25000",
-      "fix: Se corrigen las justificaciones desacopladas en u3-070 y u3-076 sobre el marco Cynefin",
-      "test: Se añaden aserciones en bancoPreguntas.test.ts contra enunciados terminados en 'Marque/Seleccione/Indique la:' y opciones con numeración desplazada al final"
-    ]
-  },
-  {
-    "version": "1.2.1",
-    "fecha": "2026-11-24",
-    "titulo": "Purga de respuestas múltiples incompatibles en preguntas de opción única",
-    "cambios": [
-      "fix: Se corrigen las 8 preguntas de opción única que almacenaban múltiples claves mutuamente excluyentes (u1-017, u1-052, u1-055, u1-077, u1-113, u1-121, u1-164 y u6-165), contrastándolas con los parciales oficiales",
-      "fix: Se reconvierten u3-053 (Ceremonias de Scrum) y u1-065 (Dominios de Cynefin) a la modalidad interactiva UNIR_CONCEPTOS con flechas SVG",
-      "test: Se añade aserción obligatoria en bancoPreguntas.test.ts exigiendo exactamente 1 respuesta correcta en toda pregunta OPCION_UNICA y VERDADERO_FALSO"
-    ]
-  },
-  {
-    "version": "1.2.0",
-    "fecha": "2026-11-24",
-    "titulo": "Sistema de Hints (Pistas) con modal, diagramas SVG y lista de Práctica sin Pista",
-    "cambios": [
-      "feat: Se agrega botón 'Pista' en cada pregunta que abre un modal accesible con orientación teórica y 10 diagramas SVG didácticos (Ishikawa, Costos de Calidad, CMMI, Garvin, Cynefin, Triángulo de Hierro, Cono de Incertidumbre, EVM, SCM y Pirámide de Cohn)",
-      "feat: Se implementa la regla académica de pistas: al usar pista la pregunta da feedback completo pero puntúa 0.00 pt; si acierta pasa a la nueva lista 'Práctica sin Pista' (REPASO_PRACTICA) y si falla pasa a 'Fallos'",
-      "feat: Se añaden accesos directos para 'Practicar sin Pista' en PantallaInicio y PantallaResultados, con persistencia retrocompatible en LocalStorage y exportación JSON",
-      "feat: Se generan pistas conceptuales orientadoras sin spoilers para las 208 preguntas del banco oficial",
-      "test: Se incorporan pruebas TDD de dominio y presentación en pistasYPractica.test.ts y ModalPista.test.tsx"
-    ]
-  },
-  {
-    "version": "1.1.9",
-    "fecha": "2026-11-23",
-    "titulo": "Indicador visual 'Faltó marcar' en selección múltiple y justificación de u5-143",
-    "cambios": [
-      "feat: Se diferencia visualmente en OpcionesPregunta.tsx entre opciones correctas marcadas (verde sólido con check) y opciones correctas omitidas (ámbar punteado con etiqueta 'Faltó marcar' y casilla vacía) al evaluar Selección Múltiple",
-      "fix: Se corrige la justificación teórica desfasada de u5-143 (Criterios de Identificación de Ítems de Configuración en SCM)",
-      "test: Se agrega prueba TDD de componente en tests/presentacion/OpcionesPregunta.test.tsx"
-    ]
-  },
-  {
-    "version": "1.1.8",
-    "fecha": "2026-11-23",
-    "titulo": "Restitución de 5 preguntas con opción 'a' absorbida en el enunciado",
-    "cambios": [
-      "fix: Se restituye la pregunta completa y su opción correcta 'a' en u2-043 (CMMI), u1-080 (Esfuerzo vs Tiempo / Ley de Brooks), u1-178 (Prevención de defectos), u1-188 y u1-189 (Testing de Caja Blanca)",
-      "test: Se añade aserción estructural en bancoPreguntas.test.ts exigiendo secuencia íntegra de IDs ['a', 'b', 'c', ...] para impedir que falte la opción inicial"
-    ]
-  },
-  {
-    "version": "1.1.7",
-    "fecha": "2026-11-23",
-    "titulo": "Corrección de clave múltiple u1-142, sigla CI/CV en u5-146 y balanceo total de paréntesis",
-    "cambios": [
-      "fix: Se corrige la clave de respuestas de u1-142 ('Indique cuales son verdaderos de acuerdo a lo visto en clase') incorporando todas las opciones correctas ['a','b','c','d','e'] según los exámenes oficiales (págs. 243-244)",
-      "fix: Se corrige la expansión errónea de CI en u5-146 (Clases Inválidas y Clases Válidas en particiones de equivalencia)",
-      "fix: Se balancea el 100% de los paréntesis en enunciados, opciones y justificaciones de todo el banco de preguntas",
-      "test: Se añade verificación automatizada de balanceo estricto de paréntesis en bancoPreguntas.test.ts"
-    ]
-  },
-  {
-    "version": "1.1.6",
-    "fecha": "2026-11-23",
-    "titulo": "Renderizado estructurado de subítems y bloques de código en enunciados",
-    "cambios": [
-      "feat: Se implementa el servicio formateadorEnunciado para separar automáticamente subítems numerados (1-, 1., 1)), viñetas (•, ●) y fragmentos de código dentro de los enunciados",
-      "feat: Se rediseña TarjetaPregunta para mostrar los subítems como tarjetas verticales con numeración destacada y bloques de código monoespaciados legibles en desktop y móvil",
-      "fix: Se pulen enunciados de Calidad, Timebox y Testing (u2-018, u1-055, u1-078, u6-160, u6-187, u5-118) eliminando duplicaciones numéricas y texto residual",
-      "test: Se incorporan pruebas TDD unitarias para validar el formateador de enunciados sobre escenarios simples, mixtos y de código"
-    ]
-  },
-  {
-    "version": "1.1.5",
-    "fecha": "2026-11-23",
-    "titulo": "Restitución de enunciados truncados, depuración de siglas duplicadas y corrección de claves",
-    "cambios": [
-      "fix: Se eliminan las 117 expansiones duplicadas/triplicadas de siglas entre paréntesis en enunciados, opciones y justificaciones",
-      "fix: Se restituyen enunciados truncados ('Marque la:', 'u1-124', 'u5-122', 'u5-125', 'u3-046', 'u1-108', 'u1-177', 'u2-013', etc.) contrastados con los exámenes oficiales",
-      "fix: Se reemplazan las opciones placeholder ('Opción alternativa de evaluación') por sus alternativas reales de parcial",
-      "fix: Se corrigen claves de respuesta desfasadas (como 'u1-124' rollbacks en producción, 'u6-153', 'u1-139', 'u4-105', 'u1-106', 'u1-107' y complejidad ciclomática con switch)",
-      "test: Se endurecen las pruebas unitarias para impedir regresiones de siglas duplicadas, enunciados truncados o placeholders"
-    ]
-  },
-  {
-    "version": "1.1.4",
-    "fecha": "2026-11-23",
-    "titulo": "Saneamiento integral de respuestas filtradas en enunciados y blindaje de siglas",
-    "cambios": [
-      "fix: Se purgan definitivamente respuestas filtradas del PDF en los enunciados (como 'Falso' en u1-005, 'Verdadero' en u1-006 y residuos de u1-004)",
-      "fix: Se corrigen las claves de respuesta de las preguntas de espina de pescado (Ishikawa) y validación/verificación (u6-204)",
-      "fix: Se transforman preguntas de emparejamiento rotas en preguntas interactivas UNIR_CONCEPTOS con flechas SVG (u1-015, u1-033, u2-034, u1-035, u2-036, u1-110, u6-155)",
-      "fix: Se expande el 100% de las siglas técnicas (TDD, BDD, ATDD, CMMI, PSP, TSP, SCM, SQA, ITIL, CCB, CPI, SPI, EVM, IFPUG, COCOMO, KLOC, SLOC, UAT, SWEBoK, IEEE, GQM, MTBF) con su significado completo entre paréntesis",
-      "test: Se incorporan pruebas automatizadas de regresión para asegurar 0 filtraciones y 0 residuos de Moodle en todo el dataset"
-    ]
-  },
-  {
-    "version": "1.1.3",
-    "fecha": "2026-11-19",
-    "titulo": "Renovación pedagógica de justificaciones conceptuales",
-    "cambios": [
-      "fix: Se reemplaza el 100% de las justificaciones boilerplate por explicaciones teóricas concisas y rigurosas basadas en el marco conceptual de la cátedra",
-      "fix: Se eliminan todas las referencias a apuntes, PDFs y numeraciones de página de las retroalimentaciones",
-      "fix: Se corrige la clave de respuestas de la pregunta u1-020 (Visiones de Calidad - Fiat Palio vs Mercedes Benz) incorporando la Visión del Usuario como respuesta correcta",
-      "fix: Se reconstruyen y articulan enunciados incompletos para asegurar preguntas autónomas y de alta fidelidad académica"
-    ]
-  },
-  {
-    "version": "1.1.2",
-    "fecha": "2026-11-19",
-    "titulo": "Auditoría exhaustiva de siglas y prevención de caché",
-    "cambios": [
-      "fix: Se auditan y expanden sistemáticamente todas las siglas del banco (SW, ICs, ITIL, WIP, ROI, CIO, FCA, PCA, IFPUG, SLOC, KLOC, COCOMO, PO, API, etc.) con su significado completo entre paréntesis",
-      "fix: Se agregan directivas anti-caché en index.html y se incorpora distintivo visible de versión en la cabecera para asegurar actualización inmediata"
-    ]
-  },
-  {
-    "version": "1.1.1",
-    "fecha": "2026-11-19",
-    "titulo": "Saneamiento de opciones de corrección y aclaración pedagógica de abreviaciones",
-    "cambios": [
-      "fix: Se purgan textos de corrección filtrados del formato Moodle ('Respuesta incorrecta', 'Your answer is incorrect', etc.) de las opciones y enunciados en todo el banco",
-      "fix: Se reparan opciones partidas y marcadores de posición asegurando alternativas completas de examen",
-      "fix: Se agregan explicaciones entre paréntesis para todas las abreviaciones técnicas de la materia (TDD, SCM, SQA, CMMI, PSP, TSP, RUP, XP, SWEBoK, etc.)",
-      "fix: Se ajustan las opciones y respuestas correctas de la pregunta u1-190 sobre criterios de parada de testing"
-    ]
-  },
-  {
-    "version": "1.1.0",
-    "fecha": "2026-11-19",
-    "titulo": "Soporte interactivo para unir conceptos con flechas SVG",
-    "cambios": [
-      "feat: Se implementa interacción táctil para emparejar conceptos de dos columnas mediante curvas Bézier SVG dinámicas",
-      "feat: Código cromático por par conectado con capacidad de reasignación y descarte individual o total",
-      "feat: Evaluación no punitiva con cálculo proporcional de puntaje para preguntas de emparejamiento",
-      "feat: Marcadores visuales de acierto o fallo en flechas tras la confirmación de la pregunta",
-      "feat: Inclusión de preguntas de relacionar conceptos en el banco oficial de la cátedra"
-    ]
-  },
-  {
-    "version": "1.0.0",
-    "fecha": "2026-11-19",
-    "titulo": "Lanzamiento Inicial de ICS Evaluación",
-    "cambios": [
-      "feat: Banco completo con más de 200 preguntas reales de parcial de la cátedra Dalceggio / Mansilla",
-      "feat: Filtros por cuatrimestre (1C, 2C o Toda la materia) y unidades curriculares (U1 a U6)",
-      "feat: Modos de evaluación: tandas de 10, 20, 30 preguntas o modo infinito",
-      "feat: Feedback inmediato con justificación conceptual fundamentada en la bibliografía oficial",
-      "feat: Modo Repaso de Fallos para reintentar preguntas con errores previos",
-      "feat: Soberanía de datos con persistencia en LocalStorage y exportación/importación en JSON",
-      "feat: Diseño Mobile-First con paleta Grises Pro y soporte modo oscuro/claro"
-    ]
-  }
+  {"version": "1.3.3", "fecha": "2026-11-30", "titulo": "Unificación del criterio de Thomas McCabe en complejidad ciclomática (u1-183)", "cambios": ["fix: Se unifica la clave de u1-183 a 4 (criterio uniforme de Thomas McCabe donde 'default' equivale a 'else' y no suma predicado, coherente con u1-174), conservando nota aclaratoria sobre el error de carga del parcial viejo de Moodle"]},
+  {"version": "1.3.2", "fecha": "2026-11-24", "titulo": "Soporte de emparejamientos N:1 en preguntas de Unir Conceptos", "cambios": ["fix: Se habilita la conexión de múltiples conceptos de la izquierda hacia una misma categoría destino en PreguntaUnirConceptos cuando existen más orígenes que destinos (u1-033, u2-034, u1-035, u2-036 y u5-111), mostrando aviso explícito en pantalla", "test: Se agrega PreguntaUnirConceptos.test.tsx verificando conexiones N:1 sin desconectar pares previos"]},
+  {"version": "1.3.1", "fecha": "2026-11-24", "titulo": "Saneamiento automático de IDs obsoletos en fallos y práctica sin pista", "cambios": ["fix: Se depuran automáticamente los IDs de preguntas eliminadas por duplicación en historialFallos e historialPractica al iniciar useProgresoLocal o importar JSON, evitando que los contadores muestren preguntas inexistentes en el banco vigente", "test: Se agrega prueba unitaria en useProgresoLocal.test.ts verificando la limpieza automática de IDs huérfanos"]},
+  {"version": "1.3.0", "fecha": "2026-11-24", "titulo": "Auditoría académica integral de las 200 preguntas: enunciados, claves, justificaciones y pistas", "cambios": ["fix: Se eliminan 7 preguntas duplicadas exactas o cortadas irrecuperables (u1-029, u1-083, u1-166, u1-172, u6-185, u1-186 y u6-187), consolidando un banco limpio de 200 preguntas", "fix: Se reconstruyen enunciados y opciones dañadas (u1-007 con las 4 causas oficiales, u1-078 moviendo las 5 afirmaciones de TimeBox a opciones, u2-018 y u2-032 separando opciones concatenadas, u2-038 sin opción duplicada, u1-144 redefinida a Local Build sin filtro de clave, u6-167 completa, u6-194 sin fórmula resuelta filtrada y u1-008 sin pistas visuales)", "fix: Se corrigen 10 claves verificadas contra el material oficial de cátedra (u2-018, u2-030, u3-063, u3-067, u3-074, u1-078, u5-112, u1-117, u1-129, u5-131, u1-139, u6-158, u6-179, u6-182 y u6-191)", "fix: Se reescriben ~45 justificaciones desacopladas y ~60 pistas/diagramas SVG desalineados (eliminando spoilers literales en u1-044, u1-093, u1-095 y u1-100 y reasignando correctamente cynefin, cmmi, costo_calidad y piramide_cohn)", "test: Se fortalecen los invariantes en bancoPreguntas.test.ts prohibiendo opciones duplicadas y opciones concatenadas"]},
+  {"version": "1.2.3", "fecha": "2026-11-24", "titulo": "Eliminación de duplicado corrupto u1-071, corrección de u3-066 (Cynefin) y limpieza de fuentes", "cambios": ["fix: Se elimina el duplicado mal extraído u1-071 (cuyas opciones mezclaban las 3 afirmaciones con 'Todas las afirmaciones son incorrectas' y tenía clave errónea), manteniendo la versión oficial completa en u3-066", "fix: Se corrigen la justificación y la pista de u3-066 para alinearlas al marco Cynefin (diagramaId: 'cynefin')", "fix: Se limpian 8 metadatos de fuente contaminados con texto residual de otras preguntas y se agrega tope de longitud en bancoPreguntas.test.ts"]},
+  {"version": "1.2.2", "fecha": "2026-11-24", "titulo": "Corrección de ítems desplazados, enunciado incompleto en ISO 25000 y justificaciones Cynefin", "cambios": ["fix: Se restaura u1-031 completando el enunciado ('Marque la opción correcta:'), eliminando los sufijos numéricos desplazados ('2.'..'6.') y corrigiendo su clave a 'e' (Ninguna de las anteriores) con justificación e hint alineados a Confidencialidad en ISO 25000", "fix: Se corrigen las justificaciones desacopladas en u3-070 y u3-076 sobre el marco Cynefin", "test: Se añaden aserciones en bancoPreguntas.test.ts contra enunciados terminados en 'Marque/Seleccione/Indique la:' y opciones con numeración desplazada al final"]},
+  {"version": "1.2.1", "fecha": "2026-11-24", "titulo": "Purga de respuestas múltiples incompatibles en preguntas de opción única", "cambios": ["fix: Se corrigen las 8 preguntas de opción única que almacenaban múltiples claves mutuamente excluyentes (u1-017, u1-052, u1-055, u1-077, u1-113, u1-121, u1-164 y u6-165), contrastándolas con los parciales oficiales", "fix: Se reconvierten u3-053 (Ceremonias de Scrum) y u1-065 (Dominios de Cynefin) a la modalidad interactiva UNIR_CONCEPTOS con flechas SVG", "test: Se añade aserción obligatoria en bancoPreguntas.test.ts exigiendo exactamente 1 respuesta correcta en toda pregunta OPCION_UNICA y VERDADERO_FALSO"]},
+  {"version": "1.2.0", "fecha": "2026-11-24", "titulo": "Sistema de Hints (Pistas) con modal, diagramas SVG y lista de Práctica sin Pista", "cambios": ["feat: Se agrega botón 'Pista' en cada pregunta que abre un modal accesible con orientación teórica y 10 diagramas SVG didácticos (Ishikawa, Costos de Calidad, CMMI, Garvin, Cynefin, Triángulo de Hierro, Cono de Incertidumbre, EVM, SCM y Pirámide de Cohn)", "feat: Se implementa la regla académica de pistas: al usar pista la pregunta da feedback completo pero puntúa 0.00 pt; si acierta pasa a la nueva lista 'Práctica sin Pista' (REPASO_PRACTICA) y si falla pasa a 'Fallos'", "feat: Se añaden accesos directos para 'Practicar sin Pista' en PantallaInicio y PantallaResultados, con persistencia retrocompatible en LocalStorage y exportación JSON", "feat: Se generan pistas conceptuales orientadoras sin spoilers para las 208 preguntas del banco oficial", "test: Se incorporan pruebas TDD de dominio y presentación en pistasYPractica.test.ts y ModalPista.test.tsx"]},
+  {"version": "1.1.9", "fecha": "2026-11-23", "titulo": "Indicador visual 'Faltó marcar' en selección múltiple y justificación de u5-143", "cambios": ["feat: Se diferencia visualmente en OpcionesPregunta.tsx entre opciones correctas marcadas (verde sólido con check) y opciones correctas omitidas (ámbar punteado con etiqueta 'Faltó marcar' y casilla vacía) al evaluar Selección Múltiple", "fix: Se corrige la justificación teórica desfasada de u5-143 (Criterios de Identificación de Ítems de Configuración en SCM)", "test: Se agrega prueba TDD de componente en tests/presentacion/OpcionesPregunta.test.tsx"]},
+  {"version": "1.1.8", "fecha": "2026-11-23", "titulo": "Restitución de 5 preguntas con opción 'a' absorbida en el enunciado", "cambios": ["fix: Se restituye la pregunta completa y su opción correcta 'a' en u2-043 (CMMI), u1-080 (Esfuerzo vs Tiempo / Ley de Brooks), u1-178 (Prevención de defectos), u1-188 y u1-189 (Testing de Caja Blanca)", "test: Se añade aserción estructural en bancoPreguntas.test.ts exigiendo secuencia íntegra de IDs ['a', 'b', 'c', ...] para impedir que falte la opción inicial"]},
+  {"version": "1.1.7", "fecha": "2026-11-23", "titulo": "Corrección de clave múltiple u1-142, sigla CI/CV en u5-146 y balanceo total de paréntesis", "cambios": ["fix: Se corrige la clave de respuestas de u1-142 ('Indique cuales son verdaderos de acuerdo a lo visto en clase') incorporando todas las opciones correctas ['a','b','c','d','e'] según los exámenes oficiales (págs. 243-244)", "fix: Se corrige la expansión errónea de CI en u5-146 (Clases Inválidas y Clases Válidas en particiones de equivalencia)", "fix: Se balancea el 100% de los paréntesis en enunciados, opciones y justificaciones de todo el banco de preguntas", "test: Se añade verificación automatizada de balanceo estricto de paréntesis en bancoPreguntas.test.ts"]},
+  {"version": "1.1.6", "fecha": "2026-11-23", "titulo": "Renderizado estructurado de subítems y bloques de código en enunciados", "cambios": ["feat: Se implementa el servicio formateadorEnunciado para separar automáticamente subítems numerados (1-, 1., 1)), viñetas (•, ●) y fragmentos de código dentro de los enunciados", "feat: Se rediseña TarjetaPregunta para mostrar los subítems como tarjetas verticales con numeración destacada y bloques de código monoespaciados legibles en desktop y móvil", "fix: Se pulen enunciados de Calidad, Timebox y Testing (u2-018, u1-055, u1-078, u6-160, u6-187, u5-118) eliminando duplicaciones numéricas y texto residual", "test: Se incorporan pruebas TDD unitarias para validar el formateador de enunciados sobre escenarios simples, mixtos y de código"]},
+  {"version": "1.1.5", "fecha": "2026-11-23", "titulo": "Restitución de enunciados truncados, depuración de siglas duplicadas y corrección de claves", "cambios": ["fix: Se eliminan las 117 expansiones duplicadas/triplicadas de siglas entre paréntesis en enunciados, opciones y justificaciones", "fix: Se restituyen enunciados truncados ('Marque la:', 'u1-124', 'u5-122', 'u5-125', 'u3-046', 'u1-108', 'u1-177', 'u2-013', etc.) contrastados con los exámenes oficiales", "fix: Se reemplazan las opciones placeholder ('Opción alternativa de evaluación') por sus alternativas reales de parcial", "fix: Se corrigen claves de respuesta desfasadas (como 'u1-124' rollbacks en producción, 'u6-153', 'u1-139', 'u4-105', 'u1-106', 'u1-107' y complejidad ciclomática con switch)", "test: Se endurecen las pruebas unitarias para impedir regresiones de siglas duplicadas, enunciados truncados o placeholders"]},
+  {"version": "1.1.4", "fecha": "2026-11-23", "titulo": "Saneamiento integral de respuestas filtradas en enunciados y blindaje de siglas", "cambios": ["fix: Se purgan definitivamente respuestas filtradas del PDF en los enunciados (como 'Falso' en u1-005, 'Verdadero' en u1-006 y residuos de u1-004)", "fix: Se corrigen las claves de respuesta de las preguntas de espina de pescado (Ishikawa) y validación/verificación (u6-204)", "fix: Se transforman preguntas de emparejamiento rotas en preguntas interactivas UNIR_CONCEPTOS con flechas SVG (u1-015, u1-033, u2-034, u1-035, u2-036, u1-110, u6-155)", "fix: Se expande el 100% de las siglas técnicas (TDD, BDD, ATDD, CMMI, PSP, TSP, SCM, SQA, ITIL, CCB, CPI, SPI, EVM, IFPUG, COCOMO, KLOC, SLOC, UAT, SWEBoK, IEEE, GQM, MTBF) con su significado completo entre paréntesis", "test: Se incorporan pruebas automatizadas de regresión para asegurar 0 filtraciones y 0 residuos de Moodle en todo el dataset"]},
+  {"version": "1.1.3", "fecha": "2026-11-19", "titulo": "Renovación pedagógica de justificaciones conceptuales", "cambios": ["fix: Se reemplaza el 100% de las justificaciones boilerplate por explicaciones teóricas concisas y rigurosas basadas en el marco conceptual de la cátedra", "fix: Se eliminan todas las referencias a apuntes, PDFs y numeraciones de página de las retroalimentaciones", "fix: Se corrige la clave de respuestas de la pregunta u1-020 (Visiones de Calidad - Fiat Palio vs Mercedes Benz) incorporando la Visión del Usuario como respuesta correcta", "fix: Se reconstruyen y articulan enunciados incompletos para asegurar preguntas autónomas y de alta fidelidad académica"]},
+  {"version": "1.1.2", "fecha": "2026-11-19", "titulo": "Auditoría exhaustiva de siglas y prevención de caché", "cambios": ["fix: Se auditan y expanden sistemáticamente todas las siglas del banco (SW, ICs, ITIL, WIP, ROI, CIO, FCA, PCA, IFPUG, SLOC, KLOC, COCOMO, PO, API, etc.) con su significado completo entre paréntesis", "fix: Se agregan directivas anti-caché en index.html y se incorpora distintivo visible de versión en la cabecera para asegurar actualización inmediata"]},
+  {"version": "1.1.1", "fecha": "2026-11-19", "titulo": "Saneamiento de opciones de corrección y aclaración pedagógica de abreviaciones", "cambios": ["fix: Se purgan textos de corrección filtrados del formato Moodle ('Respuesta incorrecta', 'Your answer is incorrect', etc.) de las opciones y enunciados en todo el banco", "fix: Se reparan opciones partidas y marcadores de posición asegurando alternativas completas de examen", "fix: Se agregan explicaciones entre paréntesis para todas las abreviaciones técnicas de la materia (TDD, SCM, SQA, CMMI, PSP, TSP, RUP, XP, SWEBoK, etc.)", "fix: Se ajustan las opciones y respuestas correctas de la pregunta u1-190 sobre criterios de parada de testing"]},
+  {"version": "1.1.0", "fecha": "2026-11-19", "titulo": "Soporte interactivo para unir conceptos con flechas SVG", "cambios": ["feat: Se implementa interacción táctil para emparejar conceptos de dos columnas mediante curvas Bézier SVG dinámicas", "feat: Código cromático por par conectado con capacidad de reasignación y descarte individual o total", "feat: Evaluación no punitiva con cálculo proporcional de puntaje para preguntas de emparejamiento", "feat: Marcadores visuales de acierto o fallo en flechas tras la confirmación de la pregunta", "feat: Inclusión de preguntas de relacionar conceptos en el banco oficial de la cátedra"]},
+  {"version": "1.0.0", "fecha": "2026-11-19", "titulo": "Lanzamiento Inicial de ICS Evaluación", "cambios": ["feat: Banco completo con más de 200 preguntas reales de parcial de la cátedra Dalceggio / Mansilla", "feat: Filtros por cuatrimestre (1C, 2C o Toda la materia) y unidades curriculares (U1 a U6)", "feat: Modos de evaluación: tandas de 10, 20, 30 preguntas o modo infinito", "feat: Feedback inmediato con justificación conceptual fundamentada en la bibliografía oficial", "feat: Modo Repaso de Fallos para reintentar preguntas con errores previos", "feat: Soberanía de datos con persistencia en LocalStorage y exportación/importación en JSON", "feat: Diseño Mobile-First con paleta Grises Pro y soporte modo oscuro/claro"]}
 ]
